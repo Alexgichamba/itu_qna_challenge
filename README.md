@@ -43,7 +43,7 @@ chmod +x Miniconda3-latest-Linux-x86_64.sh
 # answer yes to terms and to automatically setting up Miniconda
 # reopen terminal
 conda deactivate # exit from base env
-conda create -n qna python=3.10
+conda create -n qna python=3.11
 conda activate qna
 ```
 

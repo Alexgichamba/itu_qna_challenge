@@ -11,9 +11,6 @@ echo "Installing the dependencies using pip..."
 pip install -r requirements.txt
 
 
-echo "Installing faiss-gpu using conda..."
-conda install -y -c pytorch -c nvidia -c conda-forge faiss-gpu=1.8.0
-
 # download documents
 echo "Downloading the documents..."
 wget https://api.zindi.africa/v1/competitions/specializing-large-language-models-for-telecom-networks/files/rel18.rar?auth_token=zus.v1.QzSmPPP.fKH7BoxVqMRLRVW3yFhCC3E6GWzUUY

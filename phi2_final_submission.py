@@ -61,6 +61,7 @@ import csv
 import argparse
 from tqdm import tqdm
 from ragatouille import RAGPretrainedModel
+from splitting import split_into_chunks
 from llama_index.core import SimpleDirectoryReader
 from peft import PeftModel, PeftConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -107,6 +108,7 @@ RAG.index(
     index_name="ITU RAG 150",
     max_document_length=150,
     split_documents=True,
+    document_splitter_fn=split_into_chunks,
 )
 
 
