@@ -1,18 +1,23 @@
+datasets==5.0.1
 docx==0.2.4
-huggingface_hub==0.23.4
-llama_index==0.10.58
-llama-index-retrievers-bm25
-numpy==1.22.3
-peft==0.11.1
-python_docx==1.1.2
-python_Levenshtein==0.25.1
-# Installs custom fork of ragatouille without faiss-cpu
-git+https://github.com/teddyk251/RAGatouille.git@main
-scikit_learn==1.5.1
-sentence_transformers==2.7.0
-torch==2.3.1
-tqdm==4.66.4
-transformers==4.48.0
-wandb==0.17.5
-docx2txt
-xformers
+huggingface_hub==0.36.2
+# ragatouille imports modules that were removed in langchain 1.0
+langchain==0.3.30
+llama_index==0.14.26
+llama-index-retrievers-bm25==0.9.0
+numpy==2.4.6
+peft==0.22.0
+python_docx==1.2.0
+python_Levenshtein==0.28.0
+ragatouille==0.0.9.post2
+colbert-ai==0.2.22
+scikit_learn==1.9.1
+sentence_transformers==5.7.0
+# transformers 4.x needs torch.jit.script, which torch 2.16 removed
+torch==2.14.1
+tqdm==4.70.2
+# colbert-ai does not work with transformers 5 yet
+transformers==4.57.6
+wandb==0.32.0
+docx2txt==0.10
+xformers==0.0.36

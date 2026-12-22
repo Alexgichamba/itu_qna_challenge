@@ -69,6 +69,7 @@ import numpy as np
 import torch
 from llama_index.core import SimpleDirectoryReader
 from ragatouille import RAGPretrainedModel
+from splitting import split_into_chunks
 from transformers import AutoTokenizer, pipeline
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -312,6 +313,7 @@ RAG.index(
     index_name="ITU RAG 150",
     max_document_length=150,
     split_documents=True,
+    document_splitter_fn=split_into_chunks,
     use_faiss=True,  # Whether to use FAISS for efficient similarity search
 )
 

@@ -7,7 +7,8 @@ import csv
 import argparse
 from tqdm import tqdm
 from ragatouille import RAGPretrainedModel
-from llama_index.core import SimpleDirectoryReader
+from llama_index.core import Document, SimpleDirectoryReader
+from llama_index.core.node_parser import SentenceSplitter
 from peft import PeftModel, PeftConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -45,11 +46,22 @@ RAG = RAGPretrainedModel.from_pretrained("colbert-ir/colbertv2.0")
 
 # Index the documents using the RAG model
 print("Indexing documents...")
+def split_into_chunks(documents, document_ids, chunk_size=256):
+    """RAGatouille's default splitter, with the overlap rounded down to the whole number that llama_index requires"""
+    chunk_overlap = int(min(chunk_size / 4, 64))
+    splitter = SentenceSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+    return [
+        {"document_id": doc_id, "content": node.text}
+        for doc_id, doc in zip(document_ids, documents)
+        for node in splitter([Document(text=doc)])
+    ]
+
 RAG.index(
     collection=docs_str,
     index_name="MedQA_Books",
     max_document_length=150,
     split_documents=True,
+    document_splitter_fn=split_into_chunks,
     use_faiss=True
 )
 # RAG = RAGPretrainedModel.from_index(".ragatouille/colbert/indexes/MedQA_Books",verbose=0)
